@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+</head>
+<body>
+
+<h1>Tasks</h1>
+<a href="/{{ list_id }}/add-task/"> Add Task</a>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+    {{ task.title }}
+    {% if task.completed %}  {% endif %}
+
+    <a href="/task/{{ task.id }}/update/">Edit</a>
+    <a href="/task/{{ task.id }}/delete/">Delete</a>
+</li>
+
+    {% endfor %}
+</ul>
+
+<a href="/">⬅ Back to lists</a>
+
+</body>
+</html>
